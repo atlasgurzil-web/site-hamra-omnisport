@@ -28,7 +28,7 @@ def jsonld(obj):
 def head(url,title,desc,image='/assets/partage.jpg',extra='',index=True):
     meta=f'''<title>{h(title)}</title>
 <meta name="description" content="{h(desc)}">
-<meta name="theme-color" content="#df0716">
+<meta name="theme-color" content="#e10610">
 <link rel="icon" sizes="48x48" href="/assets/icon-48.png">
 <link rel="icon" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
