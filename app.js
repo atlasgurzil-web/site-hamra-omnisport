@@ -1,62 +1,71 @@
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const paths={
- user:'M14 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 7v8m-4-4h8',
- people:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 3a4 4 0 0 1 0 8m1 3a5 5 0 0 1 5 5v2',
- shield:'M12 2Q7 5 3 5v6q0 7 9 11 9-4 9-11V5q-4 0-9-3Z',
- cup:'M6 3h12v5q0 7-6 7T6 8ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v3q0 3-5 3h10q-5 0-5-3',
- calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M8 3v4m8-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1',
- menu:'M2 5h20M2 12h20M2 19h20',chevron:'M9 5l7 7-7 7'}
-const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="'+paths[k]+'"/></svg>'
-all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const modal=$('dialog'),cards=$('#cards')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 function active(){
  const links=all('nav a')
- let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<155).pop()
- if(innerHeight+scrollY>=document.body.scrollHeight-3)current=links.at(-1)
+ let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<150).pop()
+ if(innerHeight+scrollY>=document.body.scrollHeight-2) current=links.at(-1)
  links.forEach(a=>a.classList.toggle('active',a===current))
 }
 addEventListener('scroll',active);active()
-const modal=$('dialog')
-function show(html){$('#content').innerHTML=html;modal.showModal();modal.scrollTop=0}
+const photo=id=>'<img src="sports/'+id+'.jpg" alt="">'
+const link=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener">'+t+'</a>'
+function show(title,html,id='',label='HAMRA Annaba'){
+ $('#content').innerHTML=(id?'<div class="cover">'+photo(id)+'</div>':'')+'<div class="copy"><div class="category">'+label+'</div><h2 id="title">'+title+'</h2>'+html+'</div>'
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0;$('#close').focus({preventScroll:true})
+}
 $('#close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
-all('[data-join]').forEach(b=>b.onclick=()=>show($('#join').innerHTML))
-function detail(e){
- show('<div class="label">'+e.date+'</div><h2 id="title">'+e.name+'</h2><p>'+e.place+' · '+e.n+' participants<br>'+e.fmt+'</p><h3>Résultat</h3><p>'+e.result+'</p>'+
- (e.url?'<a target="_blank" rel="noopener" class="link" href="'+e.url+'">Consulter '+(e.online?'Lichess':'Chess-Results')+'</a>':'')+
- (e.rank.length?'<h3>Classement final</h3><table><tr><th>Rang</th><th>Joueur</th><th>Pts</th></tr>'+e.rank.map(([name,pts],i)=>'<tr><td>'+(i+1)+'</td><td>'+name+'</td><td>'+pts+'</td></tr>').join('')+'</table>':''))
+modal.onclick=e=>{if(e.target===modal&&!$('#content').contains(e.target)){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+const enroll='<h3>École d’échecs</h3><p>Mardi dès 17 h et samedi dès 10 h. Salle Set & Match, Tennis Club d’Annaba, face au Consulat de France.</p><p>2 000 DA par mois, sans engagement. Prévoyez un extrait de naissance et des photos d’identité. Contactez M. Bentboula au 0669 54 66 80.</p><a class="red" href="tel:+213669546680">Appeler</a> <a href="sms:+213669546680">Envoyer un SMS</a><p>'+link('https://maps.google.com/?q=Tennis+Club+Annaba','Localiser la salle')+' · '+link('https://www.instagram.com/hamra_chessclub/','Instagram Échecs')+'</p>'
+function archives(){
+ return '<h3>Résultats des 29 tournois</h3><select id="filter" aria-label="Lieu des tournois"><option>Tous</option><option>En salle</option><option>En ligne</option></select>'+events.map(e=>'<details data-mode="'+(e.online?2:1)+'"><summary>'+e.date+' · '+e.name+'</summary><p>'+e.place+' · '+e.n+' joueurs<br>'+e.fmt+'</p><p>'+e.result+'</p>'+(e.rank.length?'<ol>'+e.rank.map(([n,p])=>'<li>'+n+' · '+p+' pts</li>').join('')+'</ol>':'')+(e.url?link(e.url,'Résultats complets'):'')+'</details>').join('')
 }
-$('#may').onclick=()=>detail(events.find(e=>e.key===20260501))
-let filter=0,count=5
-function render(){
- const list=events.filter(e=>!filter||e.online===(filter===2))
- $('#results').replaceChildren(...list.slice(0,count).map(e=>{
- const b=document.createElement('button');b.className='event'
- b.innerHTML='<span>'+e.date+'</span><b>'+e.name+'</b><span>'+e.place+'</span><span>'+e.n+' joueurs</span><i>'+icon('chevron')+'</i>'
- b.onclick=()=>detail(e);return b}))
- $('#more').textContent=count>=list.length?'Réduire la liste':'Voir plus de tournois'
+function detail(id){
+ const [,name,title,p,q,source]=sports.find(s=>s[0]===id)
+ show(title,'<p>'+p+'</p><p>'+q+'</p>'+link(sources[id],source)+'<small>Photo d’illustration · '+link(photos[id],'Pexels')+'</small>'+(id==='echecs'?enroll+archives():'<div class="buttons"><button class="red" id="more">Autres disciplines</button></div>'),id,name)
+ if($('#more'))$('#more').onclick=search
+ if($('#filter'))$('#filter').onchange=e=>all('details').forEach(d=>d.hidden=!!e.target.selectedIndex&&+d.dataset.mode!==e.target.selectedIndex)
 }
-all('.filters button').forEach((el,i)=>el.onclick=()=>{filter=i;count=5;all('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el));render()})
-$('#more').onclick=()=>{if(count>=events.filter(e=>!filter||e.online===(filter===2)).length){count=5;$('#tournois').scrollIntoView()}else count+=8;render()}
-render()
-const pieces={g8:'♚',f7:'♟',g7:'♟',h7:'♟',g1:'♚',a1:'♜'}
-let solved=false
-function draw(){
- $('#board').replaceChildren()
- for(let i=0;i<64;i++){
- const sq='abcdefgh'[i%8]+(8-Math.floor(i/8)),b=document.createElement('button')
- b.className=((i+Math.floor(i/8))%2?'dark ':'')+(sq.endsWith('1')||solved&&sq==='a8'?'white ':'')+(sq===(solved?'a8':'a1')?'sel':'')
- b.textContent=pieces[sq]||''
- b.setAttribute('aria-label',sq+' '+({'♚':'roi','♜':'tour','♟':'pion'}[pieces[sq]]||'')+(pieces[sq]?(b.classList.contains('white')?(sq.startsWith('a')?' blanche':' blanc'):' noir'):''))
- b.onclick=()=>{if(solved)return
- if(sq!=='a8'){$('#feedback').textContent='Essayez encore. La tour se déplace en ligne droite.';return}
- solved=true;delete pieces.a1;pieces.a8='♜';draw()
- $('#feedback').textContent='Bravo ! Ta8 mat. Les trois pions bloquent la fuite du roi noir.'
- $('#hint').textContent='Rejouer'}
- $('#board').append(b)}
+function sportButton(id,html,cls,parent){
+ const b=document.createElement('button');b.className=cls;b.innerHTML=photo(id)+html;b.onclick=()=>detail(id);parent.append(b)
 }
-$('#hint').onclick=()=>{if(solved){solved=false;delete pieces.a8;pieces.a1='♜';draw();$('#feedback').textContent='Les blancs jouent. Où déplacer la tour pour faire mat ?';$('#hint').textContent='Afficher un indice'}else $('#feedback').textContent='Visez la dernière rangée, celle du roi noir.'}
-draw()
+sports.forEach(([id,name])=>sportButton(id,'<b>'+name+'</b><span aria-hidden="true">+</span>','card',cards))
+function slide(dir){
+ const max=cards.scrollWidth-cards.clientWidth
+ const step=cards.children[1].offsetLeft-cards.children[0].offsetLeft
+ cards.scrollTo({left:dir>0&&cards.scrollLeft>=max-2?0:dir<0&&cards.scrollLeft<2?max:cards.scrollLeft+dir*step*2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+}
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1)
+$('#expand').onclick=e=>{
+ const full=cards.classList.toggle('all')
+ e.target.textContent=full?'Réduire':'Tout voir';e.target.setAttribute('aria-expanded',full)
+ $('#prev').hidden=$('#next').hidden=full;cards.scrollLeft=0
+}
+function search(){
+ show('Nos sections','<input id="query" type="search" placeholder="Rechercher une discipline" aria-label="Rechercher une discipline"><div id="matches"></div>')
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')
+ function list(){
+  const box=$('#matches');box.replaceChildren()
+  sports.filter(s=>norm(s[1]).includes(norm($('#query').value))).forEach(([id,name])=>sportButton(id,name+'<span>+</span>','item',box))
+  if(!box.childElementCount)box.textContent='Aucune discipline trouvée. Essayez un autre nom.'
+ }
+ $('#query').oninput=list;list();$('#query').focus()
+}
+$('#search').onclick=search
+$('#join').onclick=$('#info').onclick=()=>{
+ show('Rejoindre le club','<p>Les inscriptions se font auprès de chaque section. Choisissez votre discipline pour consulter les informations disponibles.</p><select id="pick" aria-label="Discipline"><option value="">Choisir une discipline</option>'+sports.map(([id,n])=>'<option value="'+id+'">'+n+'</option>').join('')+'</select><div id="where"></div>')
+ $('#pick').onchange=e=>{
+ const id=e.target.value
+ $('#where').innerHTML=!id?'':id==='echecs'?enroll:'<p>'+(id==='basket'?'La fermeture de cette section a été annoncée en 2022.':'Les dates et coordonnées d’inscription pour cette discipline ne sont pas encore publiées.')+'</p><button class="link" id="read">Consulter la fiche de la section</button>'
+ if($('#read'))$('#read').onclick=()=>detail(id)
+ }
+}
+for(const [id,date,title] of [['echecs','Octobre 2026','Le Cercle des Rois IV réunit 34 joueurs'],['tennis','21 août 2025','Les jeunes du HAMRA au championnat national à Alger'],['nage','13 octobre 2024','Natation, les indispensables pour la piscine']]){
+ const name=sports.find(s=>s[0]===id)[1]
+ sportButton(id,'<div class="category">'+name+' · '+date+'</div><h3>'+title+'</h3>','article',$('#news'))
+}
+$('#credits').onclick=()=>show('Sources et crédits','<p>Le blason et les résultats d’échecs proviennent du dossier du club. Les disciplines présentées couvrent plusieurs époques. Leur présence ne garantit pas une activité cette saison.</p><p>Le visuel d’accueil est une création par IA représentant des sportifs fictifs. Les photos de section illustrent les disciplines et ne représentent pas les membres du HAMRA. Elles sont utilisées sous '+link('https://www.pexels.com/license/','licence Pexels')+'.</p>'+sports.map(([id,name,,,,src])=>'<p><b>'+name+'</b><br>'+link(sources[id],src)+' · '+link(photos[id],'Photographie')+'</p>').join('')+'<p>Barlow Condensed · Jeremy Tribby · SIL Open Font License</p>')
