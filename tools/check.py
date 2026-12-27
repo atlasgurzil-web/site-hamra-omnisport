@@ -58,7 +58,7 @@ for u,doc in docs.items():
             assert Path(name).is_file(),path
             targets[path]=name
 assert set(urls)-{base+'/'}<=links
-for file in ['robots.txt','sitemap.xml','assets/icon-192.png','assets/icon-512.png','filtre.js']:
+for file in ['llms-full.txt','robots.txt','sitemap.xml','assets/icon-192.png','assets/icon-512.png','filtre.js']:
     targets[base+'/'+file]=file
 for f in ['site.webmanifest','vercel.json']:json.loads(Path(f).read_text())
 print(len(urls),'canonical pages;',len(targets),'local targets OK')

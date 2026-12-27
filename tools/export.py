@@ -15,12 +15,13 @@ def read(path):return (root/path).read_text(encoding='utf-8')
 s=read('index.html').replace('<body id="accueil">','<body id="accueil" data-offline>')
 s=re.sub('<link [^>]+>', '',s)
 s=re.sub(r'<img src="/assets/([^"]+).webp"',r'<img data-id="\1" src="/assets/\1.webp"',s)
+s=s.replace('src="/accessibilite.js"','src="accessibilite.js"')
 s=re.sub(r'src="(/[^"]+)"',lambda m:'src="'+data(m[1])+'"',s)
 s=s.replace('href="/sections/"','href="#sections"').replace('href="/informations/"','href="https://hamra.atlasforge.space/informations/"')
 s=re.sub('href="/sections/[^"]+/"','href="#sections"',s)
 css=re.sub(r'url\(([^)]+)\)',lambda m:'url('+data(m[1])+')',read('style.css'))
 s=s.replace('</head>','<style>'+css+'</style><!-- '+read('OFL.txt')+' --></head>')
-for n in ('sections','echecs','app'):
+for n in ('sections','echecs','app','accessibilite'):
     code=read(n+'.js')
     if n=='app':
         code=code.replace("const photo=id=>", """const photo=id=>'<img src="'+sportLinks.get(id).querySelector('img').src+'" alt="">'

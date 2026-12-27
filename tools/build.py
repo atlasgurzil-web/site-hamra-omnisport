@@ -32,6 +32,7 @@ def head(url,title,desc,image='/assets/partage.jpg',extra='',index=True):
 <link rel="icon" sizes="48x48" href="/assets/icon-48.png">
 <link rel="icon" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="alternate" type="text/plain" title="Guide du club pour les assistants IA" href="/llms.txt">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/barlow.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">'''
@@ -54,12 +55,13 @@ def head(url,title,desc,image='/assets/partage.jpg',extra='',index=True):
 {extra}'''
 brand='<a class="brand" href="/"><img width="59" height="59" src="/assets/icon-180.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a>'
 skip='<a class="skip" href="#contenu">Aller au contenu</a>'
+access=read('tools/access.html')
 def page(meta,body):
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{meta}</head><body class="inner">{skip}
+{meta}</head><body class="inner">{skip}{access}
 <header><div class="wrap bar">{brand}<a class="red" href="/sections/">Nos 23 sections</a></div></header>
-<main class="wrap block" id="contenu">{body}</main>
+<main class="wrap block" id="contenu" tabindex="-1">{body}</main>
 <footer><div class="wrap row">{brand}<a href="/#club">Le club</a><a href="/sections/">Annuaire</a><a href="/informations/">Informations et confidentialité</a></div></footer>
 </body></html>'''
 def card(s):
@@ -84,7 +86,7 @@ meta=head('/','HAMRA Annaba | Club omnisports et 23 sections à Annaba','Découv
 meta+='''<link rel="preload" as="image" href="/assets/hero-960.webp" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-1920.webp" media="(min-width:701px)" fetchpriority="high">'''
 home=home[:home.index('<title>')]+meta+'\n'+home[home.index('<script defer'):]
-home=home.replace('<header>',skip+'<header>').replace('<main>','<main id="contenu">').replace('src="logo.png"','src="/assets/icon-180.png" width="59" height="59"').replace('src="/assets/icon-180.png" width="59" height="59" alt="Blason','src="/logo.png" width="325" height="325" loading="lazy" alt="Blason')
+home=home.replace('<header>',skip+access+'<header>').replace('<main>','<main id="contenu" tabindex="-1">').replace('src="logo.png"','src="/assets/icon-180.png" width="59" height="59"').replace('src="/assets/icon-180.png" width="59" height="59" alt="Blason','src="/logo.png" width="325" height="325" loading="lazy" alt="Blason')
 home=home.replace('<div id="cards"></div>','<div id="cards">\n'+'\n'.join(map(card,sections))+'\n</div>')
 home=home.replace('<button id="credits">','<a href="/sections/">Annuaire</a><a href="/informations/">Confidentialité</a><button id="credits">')
 stories=[('echecs','Octobre 2026','Le Cercle des Rois IV réunit 34 joueurs'),('tennis','21 août 2025','Les jeunes du HAMRA au championnat national à Alger'),('nage','13 octobre 2024','Natation, les indispensables pour la piscine')]
@@ -93,6 +95,7 @@ for id,date,title in stories:
     s=next(s for s in sections if s['id']==id)
     news+=f'<a class="article" data-sport="{id}" href="{path(s)}"><img src="/assets/{id}.webp" alt="" loading="lazy"><div class="category">{s["name"]} · {date}</div><h3>{title}</h3></a>'
 home=home.replace('<div id="news"></div>','<div id="news">'+news+'</div>').replace('<div id="cards">','<noscript><p><a class="link" href="/sections/">Voir l’annuaire des 23 sections</a></p></noscript><div id="cards">')
+home=home.replace('<nav id="nav">','<nav id="nav" aria-label="Navigation principale">')
 write('index.html',home)
 directory='<div class="tag">HAMRA Annaba</div><h1>Nos 23 sections</h1><p>Retrouvez chaque discipline et son responsable. Ouvrez la fiche pour consulter les informations de la section.</p><div class="listing">'
 for i,s in enumerate(sections):
@@ -116,7 +119,7 @@ for i,s in enumerate(sections):
 write('sections/index.html',page(head('/sections/','Annuaire des 23 sections sportives | HAMRA Annaba','Football, natation, karaté, échecs, voile et autres disciplines du HAMRA Annaba. Consultez les noms des responsables en arabe et les fiches de chaque section.'),directory+'</div>'))
 info='''<div class="results"><h1>Informations et confidentialité</h1>
 <h2>Le site</h2><p>Ce site présente les activités du HAMRA Annaba, club omnisports d’Annaba en Algérie. Il est hébergé sur Vercel. Le club a communiqué les noms des responsables, les intitulés des sections et les résultats d’échecs.</p>
-<h2>Vos données</h2><p>Le site ne propose ni compte ni formulaire de collecte. La recherche dans l’annuaire s’effectue sur votre appareil. Le site n’intègre aucun outil publicitaire ou de mesure d’audience. L’hébergeur peut traiter des informations techniques de connexion, dont l’adresse IP, pour servir et protéger le site. Consultez la <a href="https://vercel.com/legal/privacy-policy">politique de Vercel</a>.</p>
+<h2>Vos données</h2><p>Le site ne propose ni compte ni formulaire de collecte. La recherche dans l’annuaire s’effectue sur votre appareil. Si vous changez les réglages d’accessibilité, vos préférences restent dans le stockage local de ce navigateur. Le bouton Réinitialiser rétablit les réglages de départ. Le site n’intègre aucun outil publicitaire ou de mesure d’audience. L’hébergeur peut traiter des informations techniques de connexion, dont l’adresse IP, pour servir et protéger le site. Consultez la <a href="https://vercel.com/legal/privacy-policy">politique de Vercel</a>.</p>
 <p>Les liens externes ouvrent des services tiers qui appliquent leurs propres règles. Les appels et SMS sont envoyés depuis votre téléphone. Pour corriger une information sur une section, adressez-vous au responsable désigné dans <a href="/sections/">l’annuaire du club</a>.</p>
 <h2>Images et typographie</h2><p>Le visuel d’accueil est une création par IA avec des sportifs fictifs. Les photos illustrent chaque discipline sous <a href="https://www.pexels.com/license/">licence Pexels</a>. Chaque fiche renvoie à la photographie d’origine. Le blason est celui du club. Police Barlow Condensed de Jeremy Tribby sous <a href="/OFL.txt">licence SIL Open Font License</a>.</p></div>'''
 write('informations/index.html',page(head('/informations/','Informations et confidentialité | HAMRA Annaba','',index=False),info))
@@ -125,3 +128,39 @@ urls=['/','/sections/']+[path(s) for s in sections]
 assert len(set(urls))==25
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+base+u+'</loc></url>\n' for u in urls)+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
+
+# Only reuse information already rendered on public pages.
+intro = """# HAMRA Annaba — Club omnisports
+
+> Club omnisports fondé le 26 septembre 1944 à Annaba, en Algérie. Le HAMRA compte 23 sections. Les noms des responsables sont en arabe. Les horaires, tarifs et contacts de l’école d’échecs concernent uniquement cette école.
+
+## Repères
+
+- [Accueil](https://hamra.atlasforge.space/): histoire, palmarès et actualités du club.
+- [Annuaire](https://hamra.atlasforge.space/sections/): noms des 23 disciplines et de leurs responsables.
+- [Texte complet](https://hamra.atlasforge.space/llms-full.txt): synthèse du club, fiches des sections et résultats des tournois.
+- [Plan du site](https://hamra.atlasforge.space/sitemap.xml): adresses canoniques.
+
+## Disciplines
+"""
+write('llms.txt',intro+'\n'+''.join(f'- [{s["name"]} · {s["ar"]}]({base+path(s)})\n' for s in sections))
+full = intro.split('## Repères')[0]+"""## Histoire et palmarès
+
+Source : https://hamra.atlasforge.space/
+
+Fondé sous le nom d’Union sportive musulmane de Bône, le club devient USM Annaba après l’indépendance et adopte le nom de HAMRA Annaba en 1969.
+
+- 1964, football. Champion d’Algérie face au NA Hussein Dey (1–0).
+- 1968, handball. Doublé en championnat et Coupe d’Algérie.
+- 1972, football. Coupe d’Algérie face à l’USM Alger (2–0 après prolongation).
+
+## Sections et responsables
+"""
+for s in sections:
+    full+=f'\n### {s["name"]} · {s["ar"]}\n\nSource : {base+path(s)}\n\nResponsable de section : {s["person"]}\n\n{s["p"]} {s.get("q","")}'.rstrip()+'\n'
+    if s['id']=='echecs':
+        full+='\nÉcole d’échecs uniquement. Contact pour les cours : M. Bentboula, 0669 54 66 80. Mardi à 17 h et samedi à 10 h, Tennis Club d’Annaba, salle Set & Match. 2 000 DA par mois sans engagement. Prévoir un extrait de naissance et des photos d’identité.\n'
+full+='\n## Échecs · Résultats des 29 tournois\n\nSource : '+base+'/sections/echecs/\n\n'
+for e in events:
+    full+=f'- {e["date"]} · {e["name"]} · {e["place"]} · {e["n"]} joueurs · {e["result"]}\n'
+write('llms-full.txt',full)

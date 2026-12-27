@@ -57,3 +57,107 @@ footer a:not(.brand){font-size:14px}
 @media(max-width:370px){.inner .bar .red{font-size:12px;padding:0 8px}.inner h1{font-size:33px}.listing .item strong{font-size:17px}}
 #news .article:hover h3{color:var(--red)}
 @media(scripting:none){#join,#menu,#search,#expand,#prev,#next,.caption,#credits{display:none}#cards{grid-auto-flow:row;grid-template-columns:repeat(var(--cols),1fr)}}
+/* Réglages de lecture communs à toutes les pages */
+html{scroll-padding-bottom:90px}
+footer{padding-bottom:100px}
+#access-open{position:fixed;z-index:7;bottom:max(16px,env(safe-area-inset-bottom));right:18px;background:#16181f;color:#fff;display:flex;align-items:center;gap:7px;min-height:46px;border:2px solid white;box-shadow:0 3px 14px #0003;font-weight:700;font-size:.94rem;padding:0 16px 0 12px;border-radius:28px}
+#access-open svg{width:24px;height:24px}
+#access-open:hover{background:#b60411}
+#access-panel{width:min(430px,94%);font:400 1rem/1.4 Arial,sans-serif;color:#15171c;background:white;scroll-padding-top:80px}
+.access-top,.access-footer,.sizes,.sizes div,#access-panel label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.access-top,.access-footer,.sizes{justify-content:space-between}
+.access-top{padding:12px 18px 12px 23px;position:sticky;top:0;background:white;border-bottom:1px solid #ccc;z-index:1}
+#access-panel h2{font-size:2rem;margin:0}
+#access-panel h2:before{display:none}
+.access-content{padding:0 23px 20px}
+.sizes{padding:16px 0}
+.sizes button,.dismiss{border:1px solid #94949a;border-radius:8px;min-width:44px;height:44px;font-weight:bold}
+.dismiss{font-size:1.6rem;border-radius:50%}
+.sizes [aria-disabled=true]{color:#626269;background:#eee}
+.sizes output{min-width:56px;text-align:center;font-weight:700}
+#access-panel label{cursor:pointer;padding:13px 0;border-top:1px solid #ccc;font-weight:600;flex-wrap:nowrap}
+#access-panel input{accent-color:#bf0315;width:23px;height:23px;margin:0;flex-shrink:0;cursor:pointer}
+#access-panel small{display:block;margin:10px 0 18px;color:#4e5058;font-size:.94rem}
+#access-panel .reset{font-size:1rem;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#access-panel .done{min-height:44px;font-size:1rem}
+html[data-size="125"]{--reading:1.25rem}
+html[data-size="150"]{--reading:1.5rem}
+html[data-size="175"]{--reading:1.75rem}
+html[data-size="200"]{--reading:2rem}
+html[data-size]:not([data-size="100"]) :is(main,footer,.copy,.listing,.results) :is(p,a:not(.brand,.card,.article),button:not(.round),label,li,summary,select,input,small:not(.brand small),.person span,.category,bdi,strong),html[data-size]:not([data-size="100"]) .hero p{font-size:var(--reading);line-height:1.42;overflow-wrap:anywhere}
+html[data-size]:not([data-size="100"]) .card b{font-size:max(var(--reading),1.6rem)}
+html[data-size]:not([data-size="100"]) #cards .card{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:end;padding:140px 14px 18px;gap:6px}
+html[data-size]:not([data-size="100"]) .card :is(b,bdi){position:static;line-height:1.22;overflow-wrap:anywhere}
+html[data-size]:not([data-size="100"]) .card span{display:none}
+html[data-size]:not([data-size="100"]) .card:after{background:linear-gradient(transparent,#090910 55%)}
+html[data-size]:not([data-size="100"]) #cards{--cols:3}
+html[data-size]:not([data-size="100"]) :is(.row,.actions,.buttons,.person,.adjacent){flex-wrap:wrap}
+html[data-size]:not([data-size="100"]) .item{flex-wrap:wrap;overflow-wrap:anywhere}
+html[data-size]:not([data-size="100"]) :is(#cards,.story,.records,#news,.listing,.profile){min-width:0}
+html[data-size]:not([data-size="100"]) :is(.hero .red,.hero .btn,.story .btn,.copy .red){height:auto;padding:12px 18px}
+html[data-size]:not([data-size="100"]) .hero .wrap{background:#190105b3;padding:30px 3%;border-radius:10px}
+html[data-size]:not([data-size="100"]) .hero{padding:32px 0}
+html[data-size]:not([data-size="100"]) #nav{gap:6px;flex-wrap:wrap;justify-content:center}
+html[data-size]:not([data-size="100"]) #nav a{font-size:min(var(--reading),1.15rem);padding:6px}
+.read-links a{text-decoration:underline!important;text-underline-offset:.14em!important;text-decoration-thickness:2px!important}
+.read-spacing :is(p,li,summary,.item,small){line-height:1.85!important;word-spacing:.13em}
+.read-spacing :is(p,li,summary):not(:lang(ar)){letter-spacing:.035em}
+.read-spacing p{margin-bottom:1.5em}
+.read-motion,.read-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.read-motion .card:hover img{transform:none}
+.read-contrast{--red:#a40012;--ink:#000}
+.read-contrast :is(body,header,nav,#actualites,dialog,.access-top,.person,.sizes button){color:#000;background:#fff}
+.read-contrast :is(.hero,#club,footer,#access-open,.red,.btn){background:#000;color:white}
+.read-contrast :is(.hero,#club):before{background:none}
+.read-contrast :is(p,small,bdi,.category,.crumb,.link,.item,.tag){color:inherit!important}
+.read-contrast .card :is(b,bdi){background:#000;color:#fff}
+.read-contrast :is(.btn,.red,.round,select,input,.item,.person,.dismiss){border:2px solid currentColor}
+.read-contrast .red{outline:1px solid white}
+.read-contrast .hero .wrap{background:#000!important}
+.read-contrast .hero .wrap,.read-contrast .hero{padding-block:26px!important}
+.read-contrast .card span{background:#000}
+:where(a,button,select,input,summary):focus-visible,#access-open:focus-visible,.read-contrast :focus-visible{outline:3px solid #0075df;outline-offset:3px;box-shadow:0 0 0 3px white}
+#cards .card:focus-visible{outline:4px solid #ffdd32;outline-offset:-6px;box-shadow:inset 0 0 0 8px #000}
+#search,#menu{min-width:28px;min-height:36px}
+@media(max-width:1150px){
+ html[data-size]:not([data-size="100"]) #cards{--cols:2}
+ html[data-size]:not([data-size="100"]) :is(.records,#news,.profile,.story,.listing){grid-template-columns:1fr;gap:28px}
+ html[data-size]:not([data-size="100"]) #menu{display:block}
+ html[data-size]:not([data-size="100"]) #nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;height:auto;padding:14px}
+ html[data-size]:not([data-size="100"]) #nav.open{display:flex}
+}
+@media(max-width:700px){
+ #access-open{right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:46px;height:46px;padding:0;justify-content:center}
+ #access-open span{display:none}
+ html[data-size]:not([data-size="100"]) #cards{--cols:1}
+ html[data-size]:not([data-size="100"]) .hero{padding:44vw 0 15px}
+ html[data-size]:not([data-size="100"]) .hero .wrap{position:relative}
+ html[data-size]:not([data-size="100"]) .hero h1{font-size:12vw}
+ html[data-size]:not([data-size="100"]) :is(.profile,.story,.listing,.records,#news)>*{min-width:0}
+ html[data-size]:not([data-size="100"]) .copy .item{display:block}
+ html[data-size]:not([data-size="100"]) .copy .item span{display:none}
+ html[data-size]:not([data-size="100"]) .bar .actions{flex-wrap:nowrap}
+ html[data-size]:not([data-size="100"]) .access-top{flex-wrap:nowrap}
+ .bar .actions{gap:7px}
+}
+@media(max-width:420px){.bar #join{display:none}#sections .row{flex-wrap:wrap;gap:12px}}
+@media(max-height:500px){header{position:relative}html{scroll-padding-top:4px}}
+
+html[data-size]:not([data-size="100"]) footer .row>*{max-width:100%;white-space:normal}
+html[data-size]:not([data-size="100"]) footer .brand{white-space:nowrap}
+html[data-size]:not([data-size="100"]) .tag{display:block;font-size:min(var(--reading),1.3rem);letter-spacing:1px;line-height:1.5}
+html[data-size]:not([data-size="100"]) .tag:before{display:none}
+html[data-size]:not([data-size="100"]) .tag span{padding:0 4px}
+html[data-size]:not([data-size="100"]) .caption{display:flex;flex-wrap:wrap}
+html[data-size]:not([data-size="100"]) .adjacent a{min-width:0;max-width:100%}
+html[data-size]:not([data-size="100"]) #nav.open{max-height:65dvh;overflow:auto}
+html[data-size]:not([data-size="100"]) .item div{max-width:100%}
+html[data-size]:not([data-size="100"]) .hero .wrap{background-color:#190105c9}
+html.read-contrast .tag span{color:white}
+@media(max-width:700px){
+ html[data-size]:not([data-size="100"]) .hero .wrap{padding-inline:4%}
+ html[data-size]:not([data-size="100"]) .hero .tag{font-size:1.05rem}
+ html[data-size]:not([data-size="100"]) .hero .buttons a{width:100%}
+ html[data-size]:not([data-size="100"]) .story .btn{max-width:100%}
+ html[data-size]:not([data-size="100"]) .access-footer button{max-width:100%}
+}

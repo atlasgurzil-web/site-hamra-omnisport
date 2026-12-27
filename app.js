@@ -1,14 +1,19 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const modal=$('dialog'),cards=$('#cards')
+const modal=$('dialog[aria-labelledby=title]'),cards=$('#cards')
 function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
-$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
+$('#menu').onclick=()=>{
+ const expanding=!$('#nav').classList.contains('open')
+ menu(expanding)
+ if(expanding) $('#nav a').focus()
+}
+$('#nav').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('#nav').contains(e.relatedTarget)&&e.relatedTarget!==$('#menu'))menu(false)})
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}})
 function active(){
  const links=all('#nav a')
  let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<150).pop()
  if(innerHeight+scrollY>=document.body.scrollHeight-2) current=links.at(-1)
- links.forEach(a=>a.classList.toggle('active',a===current))
+ links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
 addEventListener('scroll',active);active()
 const photo=id=>'<img loading="lazy" src="sports/'+id+'.jpg" alt="">'
@@ -49,7 +54,7 @@ if(location.protocol==='file:'||document.body.hasAttribute('data-offline')){
 function slide(dir){
  const max=cards.scrollWidth-cards.clientWidth
  const step=cards.children[1].offsetLeft-cards.children[0].offsetLeft
- cards.scrollTo({left:dir>0&&cards.scrollLeft>=max-2?0:dir<0&&cards.scrollLeft<2?max:cards.scrollLeft+dir*step*2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+ cards.scrollTo({left:dir>0&&cards.scrollLeft>=max-2?0:dir<0&&cards.scrollLeft<2?max:cards.scrollLeft+dir*step*2,behavior:document.documentElement.classList.contains('read-motion')||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
 }
 $('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1)
 $('#expand').onclick=e=>{
@@ -59,12 +64,13 @@ $('#expand').onclick=e=>{
 }
 
 function search(){
- show('Annuaire des 23 sections','<input id="query" dir="auto" type="search" placeholder="Sport ou responsable · ابحث هنا" aria-label="Rechercher un sport ou un responsable"><div id="matches"></div>')
+ show('Annuaire des 23 sections','<input id="query" dir="auto" type="search" placeholder="Sport ou responsable · ابحث هنا" aria-label="Rechercher un sport ou un responsable"><div id="match-count" role="status"></div><div id="matches"></div>')
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9ء-ي]/g,'').replace(/ـ/g,'')
  function list(){
   const box=$('#matches');box.replaceChildren()
   const query=norm($('#query').value)
   sections.filter(s=>[s.name,s.ar,s.person].some(t=>norm(t).includes(query))).forEach(s=>sportButton(s.id,'<div><strong>'+s.name+'</strong> '+arabic(s.ar)+'<small>Responsable · '+arabic(s.person)+'</small></div><span>+</span>','item',box))
+  $('#match-count').textContent=box.childElementCount+' résultat'+(box.childElementCount===1?'':'s')
   if(!box.childElementCount)box.textContent='Aucun résultat. Essayez un autre nom.'
  }
  $('#query').oninput=list;list();$('#query').focus()
@@ -72,7 +78,7 @@ function search(){
 $('#directory').onclick=search
 $('#search').onclick=search
 $('#join').onclick=$('#info').onclick=()=>{
- show('Rejoindre le club','<p>Les inscriptions se font auprès de chaque section. Choisissez votre discipline pour consulter les informations disponibles.</p><select id="pick" aria-label="Discipline"><option value="">Choisir une discipline</option>'+sections.map(({id,name,ar})=>'<option value="'+id+'">'+name+' · '+ar+'</option>').join('')+'</select><div id="where"></div>')
+ show('Rejoindre le club','<p>Les inscriptions se font auprès de chaque section. Choisissez votre discipline pour consulter les informations disponibles.</p><select id="pick" aria-label="Discipline"><option value="">Choisir une discipline</option>'+sections.map(({id,name,ar})=>'<option value="'+id+'">'+name+' · '+ar+'</option>').join('')+'</select><div id="where" aria-live="polite"></div>')
  $('#pick').onchange=e=>{
  const id=e.target.value
 

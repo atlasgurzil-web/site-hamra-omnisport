@@ -67,3 +67,11 @@ Références utiles pour maintenir le site
 - [Google – utilisation de Search Console](https://developers.google.com/search/docs/monitor-debug/search-console-start)
 - [Vercel – configuration statique](https://vercel.com/docs/project-configuration/vercel-json)
 - [MDN – politique de sécurité du contenu](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
+
+## Accessibilité et assistants IA
+
+Le bouton Accessibilité ouvre les réglages de lecture. Sur mobile il apparaît sous forme de pictogramme en bas à droite. Tabulation puis Entrée ouvre le panneau. Échap le ferme et rend le focus au bouton. Les préférences sont enregistrées dans le navigateur sous `hamra-accessibilite-v1`.
+
+Le générateur écrit [llms.txt](https://hamra.atlasforge.space/llms.txt) et [llms-full.txt](https://hamra.atlasforge.space/llms-full.txt) à partir des données publiques. Les horaires de l’école d’échecs et les repères historiques sont à synchroniser dans `tools/build.py` et `app.js` en cas de changement. Aucun document interne ne doit être inclus dans les fichiers destinés aux robots.
+
+Après déploiement, exécuter `python3 tools/check_ai.py` pour contrôler les règles robots et les réponses HTML et texte. Ces tests emploient des identifiants simulés. Ils ne confirment ni une visite réelle des robots, ni une citation dans leurs réponses. Le fichier llms.txt est une [convention proposée](https://llmstxt.org/).

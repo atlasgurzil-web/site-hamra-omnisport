@@ -1,0 +1,36 @@
+# HAMRA Annaba — Club omnisports
+
+> Club omnisports fondé le 26 septembre 1944 à Annaba, en Algérie. Le HAMRA compte 23 sections. Les noms des responsables sont en arabe. Les horaires, tarifs et contacts de l’école d’échecs concernent uniquement cette école.
+
+## Repères
+
+- [Accueil](https://hamra.atlasforge.space/): histoire, palmarès et actualités du club.
+- [Annuaire](https://hamra.atlasforge.space/sections/): noms des 23 disciplines et de leurs responsables.
+- [Texte complet](https://hamra.atlasforge.space/llms-full.txt): synthèse du club, fiches des sections et résultats des tournois.
+- [Plan du site](https://hamra.atlasforge.space/sitemap.xml): adresses canoniques.
+
+## Disciplines
+
+- [Aérobic · أيروبيك](https://hamra.atlasforge.space/sections/aerobic/)
+- [Aïkido · الأيكيدو](https://hamra.atlasforge.space/sections/aikido/)
+- [Athlétisme · ألعاب القوى](https://hamra.atlasforge.space/sections/athletisme/)
+- [Aviron et Canoë-Kayak · التجديف و كانو وي كايك](https://hamra.atlasforge.space/sections/aviron-et-canoe-kayak/)
+- [Basketball · كرة السلة](https://hamra.atlasforge.space/sections/basketball/)
+- [Jeu de boules / Pétanque · الكرة الحديدية](https://hamra.atlasforge.space/sections/petanque/)
+- [Boxe · الملاكمة](https://hamra.atlasforge.space/sections/boxe/)
+- [Cyclisme · الدراجات الهوائية](https://hamra.atlasforge.space/sections/cyclisme/)
+- [Échecs · الشطرنج](https://hamra.atlasforge.space/sections/echecs/)
+- [Escrime · المبارزة](https://hamra.atlasforge.space/sections/escrime/)
+- [Football · كرة القدم](https://hamra.atlasforge.space/sections/football/)
+- [Haltérophilie · رفع الأثقال](https://hamra.atlasforge.space/sections/halterophilie/)
+- [Handball · كرة اليد](https://hamra.atlasforge.space/sections/handball/)
+- [Judo · الجيدو](https://hamra.atlasforge.space/sections/judo/)
+- [Karaté · الكارتي](https://hamra.atlasforge.space/sections/karate/)
+- [Lutte · المصارعة](https://hamra.atlasforge.space/sections/lutte/)
+- [Sports mécaniques · الرياضة الميكانيكية](https://hamra.atlasforge.space/sections/sports-mecaniques/)
+- [Natation · السباحة](https://hamra.atlasforge.space/sections/natation/)
+- [Activités subaquatiques / Plongée sous-marine · النشاطات الغوص البحري](https://hamra.atlasforge.space/sections/plongee-sous-marine/)
+- [Tennis · كرة المضرب](https://hamra.atlasforge.space/sections/tennis/)
+- [Tir sportif · الرمي الرياضي](https://hamra.atlasforge.space/sections/tir-sportif/)
+- [Voile · الزوارق الشراعية](https://hamra.atlasforge.space/sections/voile/)
+- [Volleyball · كرة الطائرة](https://hamra.atlasforge.space/sections/volleyball/)
