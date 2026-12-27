@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamra Annaba Échecs · Club et école d’échecs à Annaba</title>
+<meta name="description" content="Jouez aux échecs à Annaba. Cours le mardi et le samedi au Tennis Club d’Annaba, tournois, classements et inscriptions.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body id="accueil">
+<header><div class="wrap bar">
+<a class="brand" href="#accueil"><img src="logo.png" alt=""><span>HAMRA ANNABA<small>SECTION ÉCHECS</small></span></a>
+<nav id="nav"><a href="#accueil" class="active">Accueil</a><a href="#club">Le club</a><a href="#ecole">École d’échecs</a><a href="#tournois">Tournois</a><a href="#contact">Contact</a></nav>
+<button class="red" data-join>Rejoindre le club</button><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="label">Club d’échecs · Annaba, Algérie</div>
+<h1>Hamra Annaba<br><em>Échecs</em></h1>
+<p>Des premières parties aux tournois homologués, vivez les échecs à Annaba, à tout âge et à tout niveau.</p>
+<div class="buttons"><button class="red" data-join><i data-icon="user"></i>Rejoindre le club</button><a class="btn" href="#tournois"><i data-icon="cup"></i>Nos tournois</a></div>
+</div></section>
+<div class="stats"><div class="wrap">
+<div><i data-icon="shield"></i><span><b>1944</b>Fondation du club</span></div>
+<div><i data-icon="cup"></i><span><b>29</b>Tournois organisés</span></div>
+<div><i data-icon="people"></i><span><b>773</b>Participations</span></div>
+<div><i data-icon="calendar"></i><span><b>2</b>Séances par semaine</span></div>
+</div></div>
+<section id="club" class="wrap split space">
+<div><div class="label">Le club</div><h2>Les échecs au cœur<br>d’Annaba<span>.</span></h2></div>
+<div><p>Fondé le 26 septembre 1944 sous le nom d’USM Bône, le club omnisports Hamra Annaba porte les couleurs rouge et blanc de la ville. Sa section échecs se retrouve au Tennis Club d’Annaba.</p>
+<p>D’octobre 2025 à décembre 2026, nos 19 tournois en salle et 10 rendez-vous en ligne ont réuni 773 participations. Le 1ᵉʳ mai 2026, 74 joueurs ont disputé notre tournoi de blitz homologué FIDE à l’Institut Sofim.</p>
+<button class="link" id="may">Voir les résultats du 1ᵉʳ mai</button></div></section>
+<section id="ecole"><div class="wrap split space">
+<div><div class="label">École d’échecs</div><h2>À vous de jouer<span>.</span></h2>
+<p>Les enfants apprennent à déplacer les pièces et à repérer les menaces. Les adolescents et les adultes travaillent la tactique, les finales et la gestion du temps à la pendule.</p>
+<dl><dt>Mardi</dt><dd>À partir de 17 h</dd><dt>Samedi</dt><dd>À partir de 10 h</dd><dt>2 000 DA / mois</dt><dd>Sans engagement</dd></dl>
+<button class="red" data-join>S’inscrire aux cours</button></div>
+<div class="game"><div id="board" aria-label="Échiquier vu du côté des blancs"></div>
+<strong>Défi du club · Mat en un coup</strong><p id="feedback" aria-live="polite">Les blancs jouent. Où déplacer la tour pour faire mat ?</p><button class="link" id="hint">Afficher un indice</button></div>
+</div></section>
+<section id="tournois" class="wrap space">
+<div class="label">Compétitions</div><h2>Tournois et résultats<span>.</span></h2>
+<div class="filters"><button aria-pressed="true">Tous (29)</button><button aria-pressed="false">En salle (19)</button><button aria-pressed="false">En ligne (10)</button></div>
+<div id="results"></div><button id="more" class="btn">Voir plus de tournois</button></section>
+<section id="contact"><div class="wrap split space"><div><div class="label">Contact</div><h2>Retrouvons-nous<br>au club<span>.</span></h2><p>Tennis Club d’Annaba · Salle Set &amp; Match<br>En face du Consulat de France, Annaba</p><a class="link" href="https://maps.google.com/?q=Tennis+Club+Annaba" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div>
+<div><p>Inscriptions et renseignements<br><b>M. Kheir Eddine Bentboula</b></p><a class="phone" href="tel:+213669546680">0669 54 66 80</a><div class="buttons"><a class="red" href="tel:+213669546680">Appeler</a><a class="btn" href="sms:+213669546680">Envoyer un SMS</a></div></div></div>
+<footer class="wrap"><a class="brand" href="#accueil"><img src="logo.png" alt="">HAMRA ANNABA</a><span lang="ar">حمراء عنابة 1944</span><a href="https://www.instagram.com/hamra_chessclub/">Instagram · @hamra_chessclub</a></footer></section>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Fermer">×</button><div id="content"></div></dialog>
+<template id="join"><div class="label">École d’échecs</div><h2 id="title">Rejoindre le club</h2><p>Contactez M. Bentboula au <strong>0669 54 66 80</strong> pour préparer votre première séance.</p><div class="buttons"><a class="red" href="tel:+213669546680">Appeler</a><a class="btn" href="sms:+213669546680">Envoyer un SMS</a></div>
+<h3>Votre première séance</h3><p>Mardi à 17 h ou samedi à 10 h.<br>2 000 DA par mois, sans engagement.</p><p>Apportez un extrait de naissance et des photos d’identité à la salle Set &amp; Match du Tennis Club d’Annaba, face au Consulat de France.</p><a class="link" href="https://maps.google.com/?q=Tennis+Club+Annaba" target="_blank" rel="noopener">Voir l’itinéraire sur Google Maps</a></template>
+</body></html>
