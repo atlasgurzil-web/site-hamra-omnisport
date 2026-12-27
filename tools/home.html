@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAMRA Annaba · Club omnisports depuis 1944</title>
+<meta name="description" content="Découvrez le HAMRA Annaba, ses disciplines, ses grandes victoires et son histoire depuis 1944 en Algérie.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<script defer src="sections.js"></script><script defer src="echecs.js"></script><script defer src="app.js"></script>
+</head><body id="accueil">
+<header><div class="wrap bar">
+<a class="brand" href="#accueil"><img src="logo.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a>
+<nav id="nav"><a href="#accueil" class="active">Accueil</a><a href="#sections">Nos sections</a><a href="#club">Le club</a><a href="#palmares">Palmarès</a><a href="#actualites">Actualités</a></nav>
+<div class="actions"><button id="search" aria-label="Rechercher une section ou un responsable"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button class="red" id="join">Rejoindre le club</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button></div></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="tag">Club omnisports <span>•</span> Depuis 1944</div>
+<h1>Hamra <br><span>Annaba</span></h1>
+<p>Une ville, un club, une passion.</p>
+<div class="buttons"><a href="#sections" class="red">Nos 23 sections</a><a href="#club" class="btn">Notre histoire</a></div>
+</div></section>
+<section class="wrap block" id="sections">
+<div class="row"><h2>Nos sections</h2><div class="actions"><button class="link" id="expand" aria-expanded="false">Tout voir</button><button class="round" id="prev" aria-label="Sections précédentes"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" id="next" aria-label="Sections suivantes"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div id="cards"></div>
+<p class="caption"><button class="link" id="directory">Annuaire des responsables</button> · <button class="link" id="info">Infos adhésions</button></p>
+</section>
+<section id="club"><div class="wrap story"><div class="seal"><img src="logo.png" alt="Blason du HAMRA Annaba"></div>
+<div><div class="tag">Notre histoire</div><h2>De Bône à Annaba</h2>
+<p>Le 26 septembre 1944, l’Union sportive musulmane de Bône voit le jour. Après l’indépendance, le club prend le nom d’USM Annaba. C’est sous ce nom qu’il devient champion d’Algérie en football, puis en handball.</p><p>En 1969, le club adopte le nom de HAMRA Annaba. Sur son blason rouge et blanc, le phare et le voilier rappellent le lien de la ville avec la Méditerranée.</p>
+<a href="#palmares" class="btn">Les grandes victoires</a></div></div></section>
+<section id="palmares" class="wrap block"><h2>Palmarès</h2>
+<div class="records">
+<article><b>1964</b><strong>Football</strong><h3>Champion d’Algérie</h3><p>À Constantine, l’USM Annaba bat le NA Hussein Dey 1–0 en finale.</p></article>
+<article><b>1968</b><strong>Handball</strong><h3>Doublé coupe et championnat</h3><p>Les handballeurs remportent les deux grandes compétitions nationales la même année.</p></article>
+<article><b>1972</b><strong>Football</strong><h3>Coupe d’Algérie</h3><p>Le 25 juin, le HAMRA bat l’USM Alger 2–0 après prolongation au stade du 5-Juillet à Alger.</p></article>
+</div></section>
+<section id="actualites"><div class="wrap block"><h2>Actualités du club</h2><div id="news"></div></div></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#accueil"><img src="logo.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a><span lang="ar" dir="rtl">حمراء عنابة 1944</span><button id="credits">Sources et crédits photos</button></div></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Fermer">×</button><div id="content"></div></dialog>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "name":"HAMRA Annaba · Club omnisports",
+ "short_name":"HAMRA Annaba",
+ "lang":"fr",
+ "start_url":"/",
+ "scope":"/",
+ "display":"standalone",
+ "theme_color":"#df0716",
+ "background_color":"#ffffff",
+ "icons":[
+  {"src":"/assets/icon-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"/assets/icon-512.png","type":"image/png","sizes":"512x512"}
+ ]
+}

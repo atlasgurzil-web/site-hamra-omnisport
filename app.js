@@ -5,13 +5,13 @@ $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 function active(){
- const links=all('nav a')
+ const links=all('#nav a')
  let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<150).pop()
  if(innerHeight+scrollY>=document.body.scrollHeight-2) current=links.at(-1)
  links.forEach(a=>a.classList.toggle('active',a===current))
 }
 addEventListener('scroll',active);active()
-const photo=id=>'<img src="sports/'+id+'.jpg" alt="">'
+const photo=id=>'<img loading="lazy" src="sports/'+id+'.jpg" alt="">'
 const link=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener">'+t+'</a>'
 function show(title,html,id='',label='HAMRA Annaba'){
  $('#content').innerHTML=(id?'<div class="cover">'+photo(id)+'</div>':'')+'<div class="copy"><div class="category">'+label+'</div><h2 id="title">'+title+'</h2>'+html+'</div>'
@@ -35,13 +35,17 @@ function detail(id){
  if($('#filter'))$('#filter').onchange=e=>all('details').forEach(d=>d.hidden=!!e.target.selectedIndex&&+d.dataset.mode!==e.target.selectedIndex)
 }
 function sportButton(id,html,cls,parent){
- const b=document.createElement('button');b.className=cls;b.innerHTML=photo(id)+html;b.onclick=()=>detail(id);parent.append(b)
+ const b=document.createElement('button');b.className=cls;b.innerHTML=photo(id)+html;b.onclick=()=>openSection(id);parent.append(b)
 }
 
-sections.forEach(({id,name,ar})=>{
- const short={petanque:'Pétanque',plongee:'Plongée sous-marine'}[id]||name
- sportButton(id,'<b>'+short+'</b>'+arabic(ar)+'<span aria-hidden="true">+</span>','card',cards)
-})
+const sportLinks=new Map(all('#cards [data-sport]').map(a=>[a.dataset.sport,a]))
+function openSection(id){
+ if(location.protocol==='file:'||document.body.hasAttribute('data-offline')) return detail(id)
+ location.assign(sportLinks.get(id).href)
+}
+if(location.protocol==='file:'||document.body.hasAttribute('data-offline')){
+ all('[data-sport]').forEach(a=>a.onclick=e=>{e.preventDefault();detail(a.dataset.sport)})
+}
 function slide(dir){
  const max=cards.scrollWidth-cards.clientWidth
  const step=cards.children[1].offsetLeft-cards.children[0].offsetLeft
@@ -74,12 +78,7 @@ $('#join').onclick=$('#info').onclick=()=>{
 
  const section=sections.find(s=>s.id===id)
  $('#where').innerHTML=!section?'':person(section)+(id==='echecs'?enroll:'<p>Les dates et coordonnées d’inscription de cette section ne sont pas encore publiées.</p>')+'<button class="link" id="read">Consulter la fiche de la section</button>'
- if($('#read'))$('#read').onclick=()=>detail(id)
+ if($('#read'))$('#read').onclick=()=>openSection(id)
  }
 }
-for(const [id,date,title] of [['echecs','Octobre 2026','Le Cercle des Rois IV réunit 34 joueurs'],['tennis','21 août 2025','Les jeunes du HAMRA au championnat national à Alger'],['nage','13 octobre 2024','Natation, les indispensables pour la piscine']]){
- const name=sections.find(s=>s.id===id).name
- sportButton(id,'<div class="category">'+name+' · '+date+'</div><h3>'+title+'</h3>','article',$('#news'))
-}
-
 $('#credits').onclick=()=>show('Sources et crédits','<p>Le club a fourni le blason, la liste des 23 sections et de leurs responsables, ainsi que les résultats d’échecs.</p><p>Le visuel d’accueil est une création par IA représentant des sportifs fictifs. Les photos de section illustrent les disciplines et ne représentent pas les membres du HAMRA. Elles sont utilisées sous '+link('https://www.pexels.com/license/','licence Pexels')+'.</p>'+sections.map(s=>'<p><b>'+s.name+'</b><br>'+reference(s)+link(s.photo,'Photographie')+'</p>').join('')+'<p>Barlow Condensed · Jeremy Tribby · SIL Open Font License</p>')

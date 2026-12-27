@@ -1,16 +1,38 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HAMRA Annaba · Club omnisports depuis 1944</title>
-<meta name="description" content="Découvrez le HAMRA Annaba, ses disciplines, ses grandes victoires et son histoire depuis 1944 en Algérie.">
-<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<title>HAMRA Annaba | Club omnisports et 23 sections à Annaba</title>
+<meta name="description" content="Découvrez les 23 sections du HAMRA Annaba, leurs responsables, les inscriptions, les résultats et l’histoire du club omnisports algérien fondé en 1944.">
+<meta name="theme-color" content="#df0716">
+<link rel="icon" sizes="48x48" href="/assets/icon-48.png">
+<link rel="icon" sizes="96x96" href="/assets/icon-96.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/barlow.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://hamra.atlasforge.space/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="HAMRA Annaba">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamra.atlasforge.space/">
+<meta property="og:title" content="HAMRA Annaba | Club omnisports et 23 sections à Annaba">
+<meta property="og:description" content="Découvrez les 23 sections du HAMRA Annaba, leurs responsables, les inscriptions, les résultats et l’histoire du club omnisports algérien fondé en 1944.">
+<meta property="og:image" content="https://hamra.atlasforge.space/assets/partage.jpg">
+<meta property="og:image:alt" content="Illustration · HAMRA Annaba | Club omnisports et 23 sections à Annaba">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HAMRA Annaba | Club omnisports et 23 sections à Annaba">
+<meta name="twitter:description" content="Découvrez les 23 sections du HAMRA Annaba, leurs responsables, les inscriptions, les résultats et l’histoire du club omnisports algérien fondé en 1944.">
+<meta name="twitter:image" content="https://hamra.atlasforge.space/assets/partage.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsOrganization", "@id": "https://hamra.atlasforge.space/#club", "name": "HAMRA Annaba", "alternateName": "حمراء عنابة", "url": "https://hamra.atlasforge.space/", "logo": "https://hamra.atlasforge.space/assets/icon-512.png", "foundingDate": "1944-09-26", "location": {"@type": "City", "name": "Annaba", "containedInPlace": {"@type": "Country", "name": "Algérie"}}, "sport": ["Aérobic", "Aïkido", "Athlétisme", "Aviron et Canoë-Kayak", "Basketball", "Jeu de boules / Pétanque", "Boxe", "Cyclisme", "Échecs", "Escrime", "Football", "Haltérophilie", "Handball", "Judo", "Karaté", "Lutte", "Sports mécaniques", "Natation", "Activités subaquatiques / Plongée sous-marine", "Tennis", "Tir sportif", "Voile", "Volleyball"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "HAMRA Annaba", "url": "https://hamra.atlasforge.space/", "inLanguage": "fr-DZ"}</script><link rel="preload" as="image" href="/assets/hero-960.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero-1920.webp" media="(min-width:701px)" fetchpriority="high">
 <script defer src="sections.js"></script><script defer src="echecs.js"></script><script defer src="app.js"></script>
 </head><body id="accueil">
-<header><div class="wrap bar">
-<a class="brand" href="#accueil"><img src="logo.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a>
+<a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap bar">
+<a class="brand" href="#accueil"><img src="/assets/icon-180.png" width="59" height="59" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a>
 <nav id="nav"><a href="#accueil" class="active">Accueil</a><a href="#sections">Nos sections</a><a href="#club">Le club</a><a href="#palmares">Palmarès</a><a href="#actualites">Actualités</a></nav>
 <div class="actions"><button id="search" aria-label="Rechercher une section ou un responsable"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button class="red" id="join">Rejoindre le club</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button></div></div></header>
-<main>
+<main id="contenu">
 <section class="hero"><div class="wrap">
 <div class="tag">Club omnisports <span>•</span> Depuis 1944</div>
 <h1>Hamra <br><span>Annaba</span></h1>
@@ -19,10 +41,34 @@
 </div></section>
 <section class="wrap block" id="sections">
 <div class="row"><h2>Nos sections</h2><div class="actions"><button class="link" id="expand" aria-expanded="false">Tout voir</button><button class="round" id="prev" aria-label="Sections précédentes"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" id="next" aria-label="Sections suivantes"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
-<div id="cards"></div>
+<noscript><p><a class="link" href="/sections/">Voir l’annuaire des 23 sections</a></p></noscript><div id="cards">
+<a class="card" data-sport="aerobic" href="/sections/aerobic/"><img src="/assets/aerobic.webp" loading="lazy" decoding="async" alt=""><b>Aérobic</b><bdi lang="ar" dir="rtl">أيروبيك</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="aikido" href="/sections/aikido/"><img src="/assets/aikido.webp" loading="lazy" decoding="async" alt=""><b>Aïkido</b><bdi lang="ar" dir="rtl">الأيكيدو</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="athle" href="/sections/athletisme/"><img src="/assets/athle.webp" loading="lazy" decoding="async" alt=""><b>Athlétisme</b><bdi lang="ar" dir="rtl">ألعاب القوى</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="aviron" href="/sections/aviron-et-canoe-kayak/"><img src="/assets/aviron.webp" loading="lazy" decoding="async" alt=""><b>Aviron et Canoë-Kayak</b><bdi lang="ar" dir="rtl">التجديف و كانو وي كايك</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="basket" href="/sections/basketball/"><img src="/assets/basket.webp" loading="lazy" decoding="async" alt=""><b>Basketball</b><bdi lang="ar" dir="rtl">كرة السلة</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="petanque" href="/sections/petanque/"><img src="/assets/petanque.webp" loading="lazy" decoding="async" alt=""><b>Pétanque</b><bdi lang="ar" dir="rtl">الكرة الحديدية</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="boxe" href="/sections/boxe/"><img src="/assets/boxe.webp" loading="lazy" decoding="async" alt=""><b>Boxe</b><bdi lang="ar" dir="rtl">الملاكمة</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="velo" href="/sections/cyclisme/"><img src="/assets/velo.webp" loading="lazy" decoding="async" alt=""><b>Cyclisme</b><bdi lang="ar" dir="rtl">الدراجات الهوائية</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="echecs" href="/sections/echecs/"><img src="/assets/echecs.webp" loading="lazy" decoding="async" alt=""><b>Échecs</b><bdi lang="ar" dir="rtl">الشطرنج</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="escrime" href="/sections/escrime/"><img src="/assets/escrime.webp" loading="lazy" decoding="async" alt=""><b>Escrime</b><bdi lang="ar" dir="rtl">المبارزة</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="foot" href="/sections/football/"><img src="/assets/foot.webp" loading="lazy" decoding="async" alt=""><b>Football</b><bdi lang="ar" dir="rtl">كرة القدم</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="haltero" href="/sections/halterophilie/"><img src="/assets/haltero.webp" loading="lazy" decoding="async" alt=""><b>Haltérophilie</b><bdi lang="ar" dir="rtl">رفع الأثقال</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="hand" href="/sections/handball/"><img src="/assets/hand.webp" loading="lazy" decoding="async" alt=""><b>Handball</b><bdi lang="ar" dir="rtl">كرة اليد</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="judo" href="/sections/judo/"><img src="/assets/judo.webp" loading="lazy" decoding="async" alt=""><b>Judo</b><bdi lang="ar" dir="rtl">الجيدو</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="karate" href="/sections/karate/"><img src="/assets/karate.webp" loading="lazy" decoding="async" alt=""><b>Karaté</b><bdi lang="ar" dir="rtl">الكارتي</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="lutte" href="/sections/lutte/"><img src="/assets/lutte.webp" loading="lazy" decoding="async" alt=""><b>Lutte</b><bdi lang="ar" dir="rtl">المصارعة</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="moteur" href="/sections/sports-mecaniques/"><img src="/assets/moteur.webp" loading="lazy" decoding="async" alt=""><b>Sports mécaniques</b><bdi lang="ar" dir="rtl">الرياضة الميكانيكية</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="nage" href="/sections/natation/"><img src="/assets/nage.webp" loading="lazy" decoding="async" alt=""><b>Natation</b><bdi lang="ar" dir="rtl">السباحة</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="plongee" href="/sections/plongee-sous-marine/"><img src="/assets/plongee.webp" loading="lazy" decoding="async" alt=""><b>Plongée sous-marine</b><bdi lang="ar" dir="rtl">النشاطات الغوص البحري</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="tennis" href="/sections/tennis/"><img src="/assets/tennis.webp" loading="lazy" decoding="async" alt=""><b>Tennis</b><bdi lang="ar" dir="rtl">كرة المضرب</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="tir" href="/sections/tir-sportif/"><img src="/assets/tir.webp" loading="lazy" decoding="async" alt=""><b>Tir sportif</b><bdi lang="ar" dir="rtl">الرمي الرياضي</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="voile" href="/sections/voile/"><img src="/assets/voile.webp" loading="lazy" decoding="async" alt=""><b>Voile</b><bdi lang="ar" dir="rtl">الزوارق الشراعية</bdi><span aria-hidden="true">+</span></a>
+<a class="card" data-sport="volley" href="/sections/volleyball/"><img src="/assets/volley.webp" loading="lazy" decoding="async" alt=""><b>Volleyball</b><bdi lang="ar" dir="rtl">كرة الطائرة</bdi><span aria-hidden="true">+</span></a>
+</div>
 <p class="caption"><button class="link" id="directory">Annuaire des responsables</button> · <button class="link" id="info">Infos adhésions</button></p>
 </section>
-<section id="club"><div class="wrap story"><div class="seal"><img src="logo.png" alt="Blason du HAMRA Annaba"></div>
+<section id="club"><div class="wrap story"><div class="seal"><img src="/logo.png" width="325" height="325" loading="lazy" alt="Blason du HAMRA Annaba"></div>
 <div><div class="tag">Notre histoire</div><h2>De Bône à Annaba</h2>
 <p>Le 26 septembre 1944, l’Union sportive musulmane de Bône voit le jour. Après l’indépendance, le club prend le nom d’USM Annaba. C’est sous ce nom qu’il devient champion d’Algérie en football, puis en handball.</p><p>En 1969, le club adopte le nom de HAMRA Annaba. Sur son blason rouge et blanc, le phare et le voilier rappellent le lien de la ville avec la Méditerranée.</p>
 <a href="#palmares" class="btn">Les grandes victoires</a></div></div></section>
@@ -32,8 +78,8 @@
 <article><b>1968</b><strong>Handball</strong><h3>Doublé coupe et championnat</h3><p>Les handballeurs remportent les deux grandes compétitions nationales la même année.</p></article>
 <article><b>1972</b><strong>Football</strong><h3>Coupe d’Algérie</h3><p>Le 25 juin, le HAMRA bat l’USM Alger 2–0 après prolongation au stade du 5-Juillet à Alger.</p></article>
 </div></section>
-<section id="actualites"><div class="wrap block"><h2>Actualités du club</h2><div id="news"></div></div></section>
+<section id="actualites"><div class="wrap block"><h2>Actualités du club</h2><div id="news"><a class="article" data-sport="echecs" href="/sections/echecs/"><img src="/assets/echecs.webp" alt="" loading="lazy"><div class="category">Échecs · Octobre 2026</div><h3>Le Cercle des Rois IV réunit 34 joueurs</h3></a><a class="article" data-sport="tennis" href="/sections/tennis/"><img src="/assets/tennis.webp" alt="" loading="lazy"><div class="category">Tennis · 21 août 2025</div><h3>Les jeunes du HAMRA au championnat national à Alger</h3></a><a class="article" data-sport="nage" href="/sections/natation/"><img src="/assets/nage.webp" alt="" loading="lazy"><div class="category">Natation · 13 octobre 2024</div><h3>Natation, les indispensables pour la piscine</h3></a></div></div></section>
 </main>
-<footer><div class="wrap row"><a class="brand" href="#accueil"><img src="logo.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a><span lang="ar" dir="rtl">حمراء عنابة 1944</span><button id="credits">Sources et crédits photos</button></div></footer>
+<footer><div class="wrap row"><a class="brand" href="#accueil"><img src="/assets/icon-180.png" width="59" height="59" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a><span lang="ar" dir="rtl">حمراء عنابة 1944</span><a href="/sections/">Annuaire</a><a href="/informations/">Confidentialité</a><button id="credits">Sources et crédits photos</button></div></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Fermer">×</button><div id="content"></div></dialog>
 </body></html>
