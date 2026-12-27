@@ -89,12 +89,7 @@ home=home[:home.index('<title>')]+meta+'\n'+home[home.index('<script defer'):]
 home=home.replace('<header>',skip+access+'<header>').replace('<main>','<main id="contenu" tabindex="-1">').replace('src="logo.png"','src="/assets/icon-180.png" width="59" height="59"').replace('src="/assets/icon-180.png" width="59" height="59" alt="Blason','src="/logo.png" width="325" height="325" loading="lazy" alt="Blason')
 home=home.replace('<div id="cards"></div>','<div id="cards">\n'+'\n'.join(map(card,sections))+'\n</div>')
 home=home.replace('<button id="credits">','<a href="/sections/">Annuaire</a><a href="/informations/">Confidentialité</a><button id="credits">')
-stories=[('echecs','Octobre 2026','Le Cercle des Rois IV réunit 34 joueurs'),('tennis','21 août 2025','Les jeunes du HAMRA au championnat national à Alger'),('nage','13 octobre 2024','Natation, les indispensables pour la piscine')]
-news=''
-for id,date,title in stories:
-    s=next(s for s in sections if s['id']==id)
-    news+=f'<a class="article" data-sport="{id}" href="{path(s)}"><img src="/assets/{id}.webp" alt="" loading="lazy"><div class="category">{s["name"]} · {date}</div><h3>{title}</h3></a>'
-home=home.replace('<div id="news"></div>','<div id="news">'+news+'</div>').replace('<div id="cards">','<noscript><p><a class="link" href="/sections/">Voir l’annuaire des 23 sections</a></p></noscript><div id="cards">')
+home=home.replace('<div id="cards">','<noscript><p><a class="link" href="/sections/">Voir l’annuaire des 23 sections</a></p></noscript><div id="cards">')
 home=home.replace('<nav id="nav">','<nav id="nav" aria-label="Navigation principale">')
 write('index.html',home)
 directory='<div class="tag">HAMRA Annaba</div><h1>Nos 23 sections</h1><p>Retrouvez chaque discipline et son responsable. Ouvrez la fiche pour consulter les informations de la section.</p><div class="listing">'
@@ -136,7 +131,8 @@ intro = """# HAMRA Annaba — Club omnisports
 
 ## Repères
 
-- [Accueil](https://hamra.atlasforge.space/): histoire, palmarès et actualités du club.
+- [Accueil](https://hamra.atlasforge.space/): histoire et palmarès du club.
+- [Partenaires](https://hamra.atlasforge.space/#partenaires): AtlasForge et Nearcraft.
 - [Annuaire](https://hamra.atlasforge.space/sections/): noms des 23 disciplines et de leurs responsables.
 - [Texte complet](https://hamra.atlasforge.space/llms-full.txt): synthèse du club, fiches des sections et résultats des tournois.
 - [Plan du site](https://hamra.atlasforge.space/sitemap.xml): adresses canoniques.
@@ -153,6 +149,11 @@ Fondé sous le nom d’Union sportive musulmane de Bône, le club devient USM An
 - 1964, football. Champion d’Algérie face au NA Hussein Dey (1–0).
 - 1968, handball. Doublé en championnat et Coupe d’Algérie.
 - 1972, football. Coupe d’Algérie face à l’USM Alger (2–0 après prolongation).
+
+## Partenaires
+
+- AtlasForge — création de sites web, solutions d’intelligence artificielle et automatisation des tâches.
+- Nearcraft — externalisation de services pour les entreprises (outsourcing).
 
 ## Sections et responsables
 """

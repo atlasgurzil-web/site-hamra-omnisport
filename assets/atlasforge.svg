@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 76" role="img" aria-label="AtlasForge">
+  <title>AtlasForge</title>
+  <path fill="#142337" d="M2 68 34 8h14L16 68zm41-33 17 33H45L35 49z"/>
+  <path fill="#ef501b" d="M22 68 54 8h29l-7 13H61l-5 9h15l-7 13H49L36 68z"/>
+  <g fill="none" stroke="#142337" stroke-width="6.6" stroke-linejoin="miter">
+    <path d="m94 54 11-32h3l11 32m-21-10h17M119 25h24m-12 0v29m20-32v29h17m3 3 11-32h3l11 32m-21-10h17"/>
+    <path d="M221 28q-5-4-11-4c-12 0-13 12-1 14l5 1c12 2 9 13-2 13q-8 0-13-5"/>
+    <path d="M231 54V25h19m-19 13h16M265 24a12 14 0 1 0 .01 0ZM287 54V25h11c12 0 12 16 0 16h-11m10 0 10 13M336 29c-8-10-22-4-22 9 0 12 11 18 22 11V39h-11M363 25h-18v26h18m-18-13h16"/>
+  </g>
+</svg>

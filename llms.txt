@@ -4,7 +4,8 @@
 
 ## Repères
 
-- [Accueil](https://hamra.atlasforge.space/): histoire, palmarès et actualités du club.
+- [Accueil](https://hamra.atlasforge.space/): histoire et palmarès du club.
+- [Partenaires](https://hamra.atlasforge.space/#partenaires): AtlasForge et Nearcraft.
 - [Annuaire](https://hamra.atlasforge.space/sections/): noms des 23 disciplines et de leurs responsables.
 - [Texte complet](https://hamra.atlasforge.space/llms-full.txt): synthèse du club, fiches des sections et résultats des tournois.
 - [Plan du site](https://hamra.atlasforge.space/sitemap.xml): adresses canoniques.

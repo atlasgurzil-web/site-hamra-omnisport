@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" role="img" aria-label="Nearcraft">
+  <title>Nearcraft</title>
+  <path fill="#112e49" d="M4 67V22Q4 8 18 8h5v49L13 67zm44-48L58 9h9v45q0 14-14 14h-5z"/>
+  <path fill="#00aa96" d="M4 22Q4 8 18 8h5l44 46q0 14-14 14h-5z"/>
+  <g stroke="#112e49" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M88 28v24m0-13c0-15 20-16 20-2v15M139 49c-9 8-22 3-22-9 0-16 23-17 23-1h-22M173 28v24m0-12a12 12.5 0 1 0 0 .01M185 28v24m0-12q1-12 11-12"/>
+    <path d="M223 31C196 12 196 68 223 49M234 28v24m0-12q1-12 11-12M274 28v24m0-12a12 12.5 0 1 0 0 .01M287 52V25q0-10 10-9m-14 13h12M306 20v24q0 9 10 8m-14-23h13"/>
+  </g>
+</svg>

@@ -17,7 +17,7 @@ Les commandes se lancent depuis la racine du dépôt GitHub, qui correspond à `
 | Accueil, titres et navigation | `tools/home.html` |
 | Disciplines, responsables et références | `sections.js` |
 | Résultats de la section échecs | `echecs.js` |
-| Actualités, modèles des fiches, métadonnées, robots et sitemap | `tools/build.py` |
+| Modèles des fiches, métadonnées, robots et sitemap | `tools/build.py` |
 | Recherche, adhésions et modales hors ligne | `app.js` |
 | Filtres de la page échecs | `filtre.js` |
 | Styles et affichage mobile | `style.css` |
@@ -75,3 +75,5 @@ Le bouton Accessibilité ouvre les réglages de lecture. Sur mobile il apparaît
 Le générateur écrit [llms.txt](https://hamra.atlasforge.space/llms.txt) et [llms-full.txt](https://hamra.atlasforge.space/llms-full.txt) à partir des données publiques. Les horaires de l’école d’échecs et les repères historiques sont à synchroniser dans `tools/build.py` et `app.js` en cas de changement. Aucun document interne ne doit être inclus dans les fichiers destinés aux robots.
 
 Après déploiement, exécuter `python3 tools/check_ai.py` pour contrôler les règles robots et les réponses HTML et texte. Ces tests emploient des identifiants simulés. Ils ne confirment ni une visite réelle des robots, ni une citation dans leurs réponses. Le fichier llms.txt est une [convention proposée](https://llmstxt.org/).
+
+Les partenaires figurent dans `tools/home.html` et les résumés IA de `tools/build.py`. Les deux logos vectoriels sont dans `assets/atlasforge.svg` et `assets/nearcraft.svg`.
