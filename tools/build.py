@@ -56,12 +56,15 @@ def head(url,title,desc,image='/assets/partage.jpg',extra='',index=True):
 brand='<a class="brand" href="/"><img width="59" height="59" src="/assets/icon-180.png" alt=""><span>Hamra Annaba<small>Club omnisports</small></span></a>'
 skip='<a class="skip" href="#contenu">Aller au contenu</a>'
 access=read('tools/access.html')
+def sponsor_strip(prefix):
+    return f'<a class="sponsor-strip" href="{prefix}#partenaires"><strong>Partenaires du club</strong><span class="logos"><img src="/assets/atlasforge.svg" width="365" height="76" alt="AtlasForge"><i aria-hidden="true"></i><img src="/assets/nearcraft.svg" width="320" height="76" alt="Nearcraft"></span></a>'
 def page(meta,body):
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {meta}</head><body class="inner">{skip}{access}
 <header><div class="wrap bar">{brand}<a class="red" href="/sections/">Nos 23 sections</a></div></header>
 <main class="wrap block" id="contenu" tabindex="-1">{body}</main>
+{sponsor_strip('/')}
 <footer><div class="wrap row">{brand}<a href="/#club">Le club</a><a href="/sections/">Annuaire</a><a href="/informations/">Informations et confidentialité</a></div></footer>
 </body></html>'''
 def card(s):
@@ -91,6 +94,7 @@ home=home.replace('<div id="cards"></div>','<div id="cards">\n'+'\n'.join(map(ca
 home=home.replace('<button id="credits">','<a href="/sections/">Annuaire</a><a href="/informations/">Confidentialité</a><button id="credits">')
 home=home.replace('<div id="cards">','<noscript><p><a class="link" href="/sections/">Voir l’annuaire des 23 sections</a></p></noscript><div id="cards">')
 home=home.replace('<nav id="nav">','<nav id="nav" aria-label="Navigation principale">')
+home=home.replace('<!-- partenaires -->',sponsor_strip(''))
 write('index.html',home)
 directory='<div class="tag">HAMRA Annaba</div><h1>Nos 23 sections</h1><p>Retrouvez chaque discipline et son responsable. Ouvrez la fiche pour consulter les informations de la section.</p><div class="listing">'
 for i,s in enumerate(sections):
