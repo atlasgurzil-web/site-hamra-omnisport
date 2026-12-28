@@ -57,7 +57,10 @@ brand='<a class="brand" href="/"><img width="59" height="59" src="/assets/icon-1
 skip='<a class="skip" href="#contenu">Aller au contenu</a>'
 access=read('tools/access.html')
 def sponsor_strip(prefix):
-    return f'<a class="sponsor-strip" href="{prefix}#partenaires"><strong>Partenaires du club</strong><span class="logos"><img src="/assets/atlasforge.svg" width="365" height="76" alt="AtlasForge"><i aria-hidden="true"></i><img src="/assets/nearcraft.svg" width="320" height="76" alt="Nearcraft"></span></a>'
+    return f"""<div class="wrap sponsor-strip">
+<a href="{prefix}#atlasforge"><img src="/assets/atlasforge.svg" width="365" height="76" alt="AtlasForge"></a>
+<a href="{prefix}#nearcraft"><img src="/assets/nearcraft.svg" width="320" height="76" alt="Nearcraft"></a>
+</div>"""
 def page(meta,body):
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
